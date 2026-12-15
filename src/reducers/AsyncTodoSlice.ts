@@ -12,6 +12,14 @@ export const getData = createAsyncThunk('asyncTodo/getData', async () => {
     }
 })
 
+export const deleteData=createAsyncThunk('asyncTodo/deleteData',async (id) => {
+    try {
+        await axios.delete(`${api}/${id}`)
+    } catch (error) {
+        console.error(error);
+    }
+})
+
 const todoSlice = createSlice({
     name: 'asyncTodo',
     initialState: {
