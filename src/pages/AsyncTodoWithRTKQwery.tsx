@@ -40,7 +40,6 @@ const AsyncTodoWithRTKQwery = () => {
 
         const formData = new FormData(event.currentTarget)
 
-        if (!name || !description || !userId) return
 
         if (editId !== null) {
             editData({
@@ -65,29 +64,12 @@ const AsyncTodoWithRTKQwery = () => {
 
     return (
         <div>
-            <input
-                type="text"
-                placeholder="Search..."
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-            />
+            <input type="text" placeholder="Search..." value={search} onChange={e => setSearch(e.target.value)}/>
             <form onSubmit={handleSubmit}>
-                <input type="file" name="images" />
-                <input
-                    type="text"
-                    placeholder="name"
-                    name="name"
-                    value={name}
-                    onChange={e => setName(e.target.value)}
-                />
-                <input
-                    type="text"
-                    placeholder="description"
-                    name="description"
-                    value={description}
-                    onChange={e => setDescription(e.target.value)}
-                />
-                <select name="userId" value={userId} onChange={e => setUserId(e.target.value)}>
+                <input type="file" name="images" required/>
+                <input type="text" placeholder="name" name="name" value={name} onChange={e => setName(e.target.value)} required/>
+                <input type="text" placeholder="description" name="description" value={description} onChange={e => setDescription(e.target.value)} required/>
+                <select name="userId" value={userId} onChange={e => setUserId(e.target.value)} required>
                     <option value="">Choose user</option>
                     {
                         users?.data?.map(el => {
