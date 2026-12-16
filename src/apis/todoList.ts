@@ -1,3 +1,4 @@
+
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const usersApi = createApi({
@@ -17,14 +18,14 @@ export const usersApi = createApi({
             query: (newUser) => ({
                 url: '',
                 method: 'POST',
-                body:newUser
+                body: newUser
             })
         }),
         editUsers: build.mutation({
-            query: ({id,updateUser}) => ({
+            query: ({ id, updateUser }) => ({
                 url: `/${id}`,
                 method: 'PUT',
-                body:updateUser
+                body: updateUser
             })
         }),
     })
@@ -32,40 +33,55 @@ export const usersApi = createApi({
 
 export const todosApi = createApi({
     reducerPath: 'todos',
-    tagTypes:['Todo'],
+    tagTypes: ['Todo'],
     baseQuery: fetchBaseQuery({ baseUrl: 'https://to-dos-api.softclub.tj/api/todos' }),
     endpoints: (build) => ({
-        getData: build.query({
-            providesTags:['Todo'],
-            query: () => ''
-        }),
         deleteData: build.mutation({
             query: (id) => ({
                 url: `/${id}`,
                 method: 'DELETE'
             }),
-            invalidatesTags:['Todo']
+            invalidatesTags: ['Todo']
         }),
         addData: build.mutation({
             query: (newData) => ({
                 url: '',
                 method: 'POST',
-                body:newData
+                body: newData
             }),
-            invalidatesTags:['Todo']
+            invalidatesTags: ['Todo']
         }),
         editData: build.mutation({
-            query: ({id,updateData}) => ({
+            query: ({ id, updateData }) => ({
                 url: `/${id}`,
                 method: 'PUT',
-                body:updateData
+                body: updateData
             }),
-            invalidatesTags:['Todo']
-
+            invalidatesTags: ['Todo']
         }),
+        getTodoFull: build.infiniteQuery({
+            providesTags: ['Todo'],
+            query: ({ pageParam, queryArg}) => ({
+                url: '',
+                params: {
+                    page: pageParam,
+                    pageSize: 10,
+                    search:queryArg.search
+                }
+            }),
+            infiniteQueryOptions: {
+                initialPageParam: 1,
+                getNextPageParam: (lastPage) => {
+                    if (lastPage.page < lastPage.totalPages) {
+                        return lastPage.page + 1
+                    }
+                    return undefined
+                }   
+            }
+        })
     })
 })
 
-export const { useGetUsersQuery, useDeleteUsersMutation,useAddUsersMutation,useEditUsersMutation } = usersApi
+export const { useGetUsersQuery, useDeleteUsersMutation, useAddUsersMutation, useEditUsersMutation } = usersApi
 
-export const {useGetDataQuery,useDeleteDataMutation,useAddDataMutation,useEditDataMutation} = todosApi
+export const { useGetDataQuery, useGetTodoFullInfiniteQuery, useDeleteDataMutation, useAddDataMutation, useEditDataMutation } = todosApi
